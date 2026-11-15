@@ -3,7 +3,7 @@ import Link from "next/link";
 import { affirmationThemes } from "@/data/affirmations";
 
 export const metadata: Metadata = {
-  title: "Morning Affirmations",
+  title: "Affirmations",
   description:
     "Morning affirmations by theme: motivation, stress, abundance, focus, and gratitude.",
 };
@@ -23,20 +23,23 @@ export default function AffirmationsArticlePage() {
       <header className="mb-10 border-b border-stone-200/90 pb-10">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">Mindset</p>
         <h1 className="mt-3 font-[family-name:var(--font-math-display)] text-3xl font-semibold tracking-tight text-stone-900 md:text-[2.25rem]">
-          Morning Affirmations by Theme
+          Affirmations
         </h1>
         <p className="mt-4 text-sm text-stone-500">November 1, 2026</p>
       </header>
 
       <p className="text-[1.05rem] leading-relaxed text-stone-700">
-        Pick one or two from a list when you need them. If one feels too far from reality, try
-        rewording it as &quot;I am becoming...&quot; so it doesn&apos;t backfire.
+        Do the thing, and you shall have the power
+      </p>
+      <p className="mt-3 text-[1.05rem] leading-relaxed text-stone-600">
+        (While these things are easy to do, they are also easy not to do, they seem insignificant,
+        like they don&apos;t matter. But they do)
       </p>
 
       <nav aria-label="Themes" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {affirmationThemes.map((theme) => (
           <a key={theme.id} href={`#${theme.id}`} className="math-link font-medium">
-            {theme.title.replace("Morning Affirmations for ", "")}
+            {theme.title.replace("Affirmations for ", "")}
           </a>
         ))}
       </nav>
@@ -47,7 +50,6 @@ export default function AffirmationsArticlePage() {
             <h2 className="font-[family-name:var(--font-math-display)] text-2xl font-semibold text-stone-900 md:text-[1.75rem]">
               {theme.title}
             </h2>
-            <p className="mt-3 text-[1.05rem] leading-relaxed text-stone-600">{theme.intro}</p>
             <ol className="mt-5 list-decimal space-y-2 pl-6 text-[1.05rem] leading-relaxed text-stone-800 marker:text-stone-400">
               {theme.items.map((item) => (
                 <li key={item}>{item}</li>

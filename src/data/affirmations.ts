@@ -2,16 +2,13 @@ export type AffirmationTheme = {
   /** Used as the section anchor, e.g. /blog/affirmations#focus */
   id: string;
   title: string;
-  intro: string;
   items: string[];
 };
 
 export const affirmationThemes: AffirmationTheme[] = [
   {
     id: "motivation",
-    title: "Morning Affirmations for Motivation",
-    intro:
-      "Need help reaching a goal (financial or otherwise)? Feeling a little “blah” and lacking in motivation? Repeating a morning affirmation or two for motivation can definitely help you with that. Here are some to get you started:",
+    title: "Affirmations for Motivation",
     items: [
       "I have the tools and abilities I need to succeed at everything I put my mind to.",
       "I am unstoppable.",
@@ -27,9 +24,7 @@ export const affirmationThemes: AffirmationTheme[] = [
   },
   {
     id: "stress",
-    title: "Morning Affirmations for Stress",
-    intro:
-      "Whether you’re stressed about your finances, your job, or just life in general, morning affirmations can help here, too. Try out one of these affirmations to calm yourself if you’re feeling particularly stressed out:",
+    title: "Affirmations for Stress",
     items: [
       "I feel centered and at peace.",
       "I am relaxed and free of stress.",
@@ -45,9 +40,7 @@ export const affirmationThemes: AffirmationTheme[] = [
   },
   {
     id: "abundance",
-    title: "Morning Affirmations for Abundance",
-    intro:
-      "When we live in a state of lack, we tend to stay stuck there. Try out these morning affirmations for abundance to get yourself out of a scarcity mindset and into one of abundance:",
+    title: "Affirmations for Abundance",
     items: [
       "Abundance is all around me.",
       "I am worthy to receive.",
@@ -63,9 +56,7 @@ export const affirmationThemes: AffirmationTheme[] = [
   },
   {
     id: "focus",
-    title: "Morning Affirmations for Focus",
-    intro:
-      "If you find yourself lacking focus, you’re not alone – many people are feeling that lately. Do you drift from one project to another, unsuccessfully multi-task, or generally just feel scattered? These morning affirmations could be the key to unlocking your focus:",
+    title: "Affirmations for Focus",
     items: [
       "I easily maintain my focus on my goals.",
       "I stay focused on my goals and get the results I dream of.",
@@ -81,9 +72,7 @@ export const affirmationThemes: AffirmationTheme[] = [
   },
   {
     id: "gratitude",
-    title: "Morning Affirmations for Gratitude",
-    intro:
-      "By focusing on the blessings that you already have, you can open doors to even more abundance. Go ahead and be grateful for and enjoy the life that you have right now, and use these morning affirmations to help you do so:",
+    title: "Affirmations for Gratitude",
     items: [
       "I am grateful to be alive.",
       "I am grateful for all of the blessings that I have.",

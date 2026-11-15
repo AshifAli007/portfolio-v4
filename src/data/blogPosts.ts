@@ -11,10 +11,10 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "affirmations",
-    title: "Morning Affirmations by Theme",
+    title: "Affirmations",
     date: "2026-11-01",
     excerpt:
-      "Fifty short affirmations for motivation, stress, abundance, focus, and gratitude. Pick one or two when you need them.",
+      "Fifty short affirmations for motivation, stress, abundance, focus, and gratitude.",
     tag: "Mindset",
   },
   {
