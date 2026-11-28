@@ -55,17 +55,15 @@ export default function BuyMeCoffee({ id = "coffee", colors }: Props) {
   return (
     <section id={id} className="w-full">
       <div
-        className="relative flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0f1320]/85 p-4 shadow-lg backdrop-blur"
+        className="relative flex h-full flex-col justify-between rounded-2xl border border-line bg-[var(--raised-coffee)] p-4 shadow-lg backdrop-blur"
         style={{
-          boxShadow: `0 12px 32px -20px ${
-            colors.primary30 ?? "rgba(137,211,206,0.35)"
-          }`,
+          boxShadow: `0 12px 32px -20px ${colors.primary30}`,
         }}
       >
         <div className="flex items-center gap-3">
           <div
             className="grid h-10 w-10 place-items-center rounded-xl text-xl"
-            style={{ backgroundColor: `${accent}1f`, color: accent }}
+            style={{ backgroundColor: "var(--accent-soft)", color: accent }}
             aria-hidden
           >
             <FiCoffee />
@@ -77,14 +75,14 @@ export default function BuyMeCoffee({ id = "coffee", colors }: Props) {
             >
               Support
             </p>
-            <h3 className="text-lg font-semibold text-white">
+            <h3 className="text-lg font-semibold text-ink">
               Buy me a coffee
             </h3>
           </div>
         </div>
 
         <p
-          className="mt-4 text-sm leading-6 text-slate-300"
+          className="mt-4 text-sm leading-6 text-body"
           style={{ color: colors.tertiary80 ?? "#d1d5db" }}
         >
           A single $5 coffee fuels my inner spirit. It helps cover
@@ -105,18 +103,16 @@ export default function BuyMeCoffee({ id = "coffee", colors }: Props) {
           disabled={isLoading}
           className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-[0.95rem] font-semibold transition focus:outline-none"
           style={{
-            backgroundColor: isLoading ? "rgba(137,211,206,0.55)" : accent,
-            color: colors.secondary,
-            boxShadow: `0 10px 30px -16px ${
-              colors.primary30 ?? "rgba(137,211,206,0.35)"
-            }`,
+            backgroundColor: isLoading ? "var(--accent-fill-busy)" : "var(--accent-fill)",
+            color: "var(--on-accent-fill)",
+            boxShadow: `0 10px 30px -16px ${colors.primary30}`,
           }}
         >
           {isLoading ? "Opening Stripe…" : "Buy me a coffee"}
         </button>
 
         {message && (
-          <p className="mt-3 rounded-lg border border-white/5 bg-white/5 px-3 py-2 text-center text-xs text-slate-200">
+          <p className="mt-3 rounded-lg border border-line-subtle bg-overlay px-3 py-2 text-center text-xs text-[color:var(--text-note)]">
             {message}
           </p>
         )}

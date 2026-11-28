@@ -8,12 +8,12 @@ const ToptalCard = () => (
   >
     <div className="flex flex-col gap-3">
       <div className="flex flex-col leading-tight">
-        <span className="text-base font-semibold text-[#89d3ce]">Toptal</span>
-        <span className="text-sm text-white/60">Verified Expert in Engineering</span>
-        <span className="text-xs text-white/40">2025</span>
+        <span className="text-base font-semibold text-accent">Toptal</span>
+        <span className="text-sm text-[color:var(--text-60)]">Verified Expert in Engineering</span>
+        <span className="text-xs text-[color:var(--text-40)]">2025</span>
       </div>
 
-      <p className="text-sm leading-relaxed text-slate-300">
+      <p className="text-sm leading-relaxed text-body">
         Verified by Toptal as an expert in engineering, and part of its network of the top 3% of
         freelance talent.
       </p>

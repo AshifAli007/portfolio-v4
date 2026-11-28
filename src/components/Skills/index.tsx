@@ -52,8 +52,8 @@ const AWS_ICONS: IconSpec[] = [
   { src: "/svg/skills/aws/StepFunctions.svg", alt: "AWS Step Functions", variant: "plain" },
 ];
 
-const TOOLS = ["Git + GitHub", "Command Line", "Chrome DevTools", "Jest", "Postman"];
-const KNOWLEDGE = ["Micro-frontend", "Microservices", "Algorithms", "Problem-solving", "Large-Scale Projects"];
+const TOOLS = ["Claude Code", "Cursor", "Docker", "Kubernetes", "GitHub Actions", "GitLab CI/CD", "New Relic", "Git + GitHub"];
+const KNOWLEDGE = ["Multi-Agent Orchestration", "LLM Tool-Calling", "Prompt Engineering", "Guardrails", "LLM Evals", "RAG", "MCP", "Voice AI (LiveKit, Twilio, ElevenLabs)", "Microservices", "Microfrontends"];
 
 /* ---------------- small helpers ---------------- */
 
@@ -124,7 +124,7 @@ export default function Skills() {
                        text-[1.35rem] sm:text-[1.5rem] md:text-[1.65rem] lg:text-[1.6rem]
                        font-semibold tracking-tight
                        "
-          style={{ color: "#89d3ce" }}
+          style={{ color: "var(--accent)" }}
         >
           Skills
         </h2>
@@ -135,7 +135,7 @@ export default function Skills() {
       <div className="grid grid-cols-12 gap-6">
         {/* DEVELOPMENT */}
         <div className="col-span-12 lg:col-span-6">
-          <Header iconSrc="/svg/skills/dev/dev.svg" title="DEVELOPMENT" />
+          <Header iconSrc="/svg/skills/dev/dev.svg" title="DEVELOPMENT" mono />
 
           {/* scattered clickable pills */}
           {/* compact rows with consistent horizontal spacing; first pill per row gets a variable indent */}
@@ -155,10 +155,10 @@ export default function Skills() {
                     title={item.name}
                     className={[
                       "group inline-flex items-center gap-2 rounded-xl w-fit",
-                      "border border-white/10 px-3 py-1.5 text-xs leading-none",
-                      "bg-transparent cursor-pointer transition",
-                      "hover:border-cyan-400/60 hover:shadow-sm",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/40",
+                      "border border-line px-3 py-1.5 text-xs leading-none",
+                      "bg-transparent cursor-pointer transition light:bg-white",
+                      "hover:border-[color:var(--pill-hover-line)] hover:shadow-sm",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--pill-focus)]",
                     ].join(" ")}
                   >
                     <Image
@@ -181,7 +181,7 @@ export default function Skills() {
           {/* AWS */}
           {/* AWS */}
           <div className="md:col-span-2">
-            <Header iconSrc="/svg/skills/dev/aws.svg" title="AWS" />
+            <Header iconSrc="/svg/skills/dev/AWS.svg" title="AWS" />
 
             {/* Equal-width tiles, equal gaps, labels wrap to 2 lines max */}
             <div className="mt-4 grid [grid-template-columns:repeat(auto-fill,minmax(66px,1fr))] gap-0.5">
@@ -208,7 +208,7 @@ export default function Skills() {
 
           {/* TOOLS */}
           <div>
-            <Header iconSrc="/svg/skills/dev/tools.svg" title="TOOLS" />
+            <Header iconSrc="/svg/skills/dev/tools.svg" title="TOOLS" mono />
             <ul className="mt-4 space-y-2 text-sm">
               {TOOLS.map((t) => (
                 <li key={t} className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function Skills() {
 
           {/* KNOWLEDGE */}
           <div>
-            <Header iconSrc="/svg/skills/dev/network.svg" title="KNOWLEDGE" />
+            <Header iconSrc="/svg/skills/dev/network.svg" title="KNOWLEDGE" mono />
             <ul className="mt-4 space-y-2 text-sm">
               {KNOWLEDGE.map((k) => (
                 <li key={k} className="flex items-center gap-2">
@@ -239,10 +239,18 @@ export default function Skills() {
 
 /* ---------------- helpers ---------------- */
 
-function Header({ iconSrc, title }: { iconSrc: string; title: string }) {
+/** `mono`: white-filled icon; in light it is turned ink-black (alpha kept). */
+function Header({ iconSrc, title, mono = false }: { iconSrc: string; title: string; mono?: boolean }) {
   return (
     <div className="flex items-center gap-2 ml-1">
-      <Image src={iconSrc} alt="" width={20} height={20} className="opacity-90" priority />
+      <Image
+        src={iconSrc}
+        alt=""
+        width={20}
+        height={20}
+        className={mono ? "opacity-90 light:brightness-0 light:opacity-80" : "opacity-90"}
+        priority
+      />
       <h3 className="text-[0.78rem] tracking-[0.18em] font-extrabold">{title}</h3>
     </div>
   );
@@ -253,7 +261,7 @@ function DesignIcon({ spec }: { spec: IconSpec }) {
 
   if (spec.variant === "adobe") {
     return (
-      <span className={`${common} h-10 w-10 rounded-sm border border-white/20`}>
+      <span className={`${common} h-10 w-10 rounded-sm border border-line-stronger`}>
         <Image src={spec.src} alt={spec.alt} width={22} height={22} />
       </span>
     );

@@ -8,7 +8,7 @@ export default function Footer() {
       className="w-full h-[60px] flex items-center justify-center"
       style={{ backgroundColor: "transparent" }}
     >
-      <p className="font-light font-medium text-gray-400 font-[var(--font-geist-mono)]">
+      <p className="font-light font-medium text-muted font-[var(--font-geist-mono)]">
         Crafted with
         <span className="mx-2 align-middle text-[30px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}

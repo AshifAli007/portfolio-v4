@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
-  // Avoid showing on touch-only devices
-  const shouldUse = typeof window !== "undefined" &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // Avoid showing on touch-only devices. Decided after mount so the server and
+  // first client render match (a hydration mismatch here makes React re-create
+  // <html> and wipes the data-theme attribute set by the no-flash script).
+  const [shouldUse, setShouldUse] = useState(false);
+  useEffect(() => {
+    setShouldUse(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }, []);
 
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
@@ -114,7 +118,7 @@ useEffect(() => {
         className="
           fixed left-0 top-0 z-[9999] pointer-events-none
           h-[0.3rem] w-[0.3rem] rounded-full
-          bg-[var(--foreground)]
+          bg-[var(--cursor-dot)]
           transition-opacity duration-150
           will-change-transform
         "
@@ -126,7 +130,7 @@ useEffect(() => {
         className="
           fixed left-0 top-0 z-[9999] pointer-events-none
           h-[1.7rem] w-[1.7rem] rounded-full
-          border border-white/20
+          border border-[color:var(--cursor-ring)]
           transition-[opacity,scale] duration-150
           will-change-transform
         "

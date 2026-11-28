@@ -131,8 +131,8 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                 <div
                     className="fixed top-4 left-1/2 z-[200] -translate-x-1/2 rounded-md px-3 py-2 shadow text-[0.78rem] backdrop-blur transition-transform animate-[fadeSlide_300ms_ease]"
                     style={{
-                        backgroundColor: colors.primary,
-                        color: colors.secondary,
+                        backgroundColor: "var(--accent-fill)",
+                        color: "var(--on-accent-fill)",
                     }}
                     role="status"
                     aria-live="polite"
@@ -144,7 +144,7 @@ export default function Contacts({ id = "contacts", colors }: Props) {
             {/* Vertical analytics tab (right side) */}
             <a
                 href="/analytics"
-                className="hidden md:flex absolute right-0 top-1/2 z-[150] -translate-y-1/2 items-center justify-center rounded-r-xl border border-white/10 bg-white/5 px-2 py-2 text-[0.75rem] font-semibold text-white shadow-lg backdrop-blur transition hover:border-white/30 hover:bg-white/10"
+                className="hidden md:flex absolute right-0 top-1/2 z-[150] -translate-y-1/2 items-center justify-center rounded-r-xl border border-line bg-chrome px-2 py-2 text-[0.75rem] font-semibold text-ink shadow-lg backdrop-blur transition hover:border-[color:var(--line-hover-30)] hover:bg-chrome-hover"
                 style={{ writingMode: "vertical-rl", transform: "translateY(-50%) rotate(180deg)", color: colors.primary }}
                 onClick={() =>
                     fetch("/api/analytics/track", {
@@ -164,20 +164,20 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                     style={{ color: colors.primary, fontSize: "1.6rem" }}
                 >
                     Get In Touch!
-                    <p className="text-[0.78rem] text-gray-400">{"Let's "} <span className="text-link">create</span> something together</p>
+                    <p className="text-[0.78rem] text-muted">{"Let's "} <span className="text-link">create</span> something together</p>
                 </h1>
 
                 <div
-                    className="mb-8 block w-fit ml-auto rounded-2xl bg-white/5 p-4 text-right text-lg font-semibold text-white shadow-lg backdrop-blur"
+                    className="mb-8 block w-fit ml-auto rounded-2xl bg-overlay p-4 text-right text-lg font-semibold text-ink shadow-lg backdrop-blur light:shadow-none"
                     style={{
-                        background: `linear-gradient(90deg, rgba(137,211,206,0.15) 0%, ${colors.primary} 50%, rgba(137,211,206,0.15) 70%)`,
+                        background: `linear-gradient(90deg, var(--quote-edge) 0%, ${colors.primary} 50%, var(--quote-edge) 70%)`,
                         color: "transparent",
                         WebkitBackgroundClip: "text",
                         backgroundClip: "text",
                     }}
                 >
                     “Love is the one thing that transcends time and space.”
-                    <div className="mt-1 text-xs text-slate-400">- Interstellar</div>
+                    <div className="mt-1 text-xs text-meta">- Interstellar</div>
                 </div>
 
 
@@ -199,9 +199,9 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                                 type="text"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="mb-4 rounded-2xl px-3 py-2 outline-none transition text-[0.78rem]"
+                                className="mb-4 rounded-2xl px-3 py-2 outline-none transition text-[0.78rem] light:placeholder:text-[color:var(--text-muted)]"
                                 style={{
-                                    backgroundColor: colors.secondary,
+                                    backgroundColor: "var(--input-bg)",
                                     color: colors.tertiary,
                                     border: `2px solid ${colors.primary}`,
                                     // boxShadow: borderShadow,
@@ -221,9 +221,9 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="mb-4 rounded-2xl px-3 py-2 outline-none transition text-[0.78rem]"
+                                className="mb-4 rounded-2xl px-3 py-2 outline-none transition text-[0.78rem] light:placeholder:text-[color:var(--text-muted)]"
                                 style={{
-                                    backgroundColor: colors.secondary,
+                                    backgroundColor: "var(--input-bg)",
                                     color: colors.tertiary,
                                     border: `2px solid ${colors.primary}`,
                                     // boxShadow: borderShadow,
@@ -244,9 +244,9 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                                 onChange={(e) => setMessage(e.target.value)}
                                 rows={6}
                                 placeholder="Type your message..."
-                                className="mb-5 rounded-2xl px-3 py-2 outline-none transition text-[0.78rem]"
+                                className="mb-5 rounded-2xl px-3 py-2 outline-none transition text-[0.78rem] light:placeholder:text-[color:var(--text-muted)]"
                                 style={{
-                                    backgroundColor: colors.secondary,
+                                    backgroundColor: "var(--input-bg)",
                                     color: colors.tertiary,
                                     border: `2px solid ${colors.primary}`,
                                     // boxShadow: borderShadow,
@@ -259,8 +259,8 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                                     type="submit"
                                     className="flex h-[32px] w-[80px] items-center justify-evenly rounded-full font-medium transition-transform"
                                     style={{
-                                        backgroundColor: colors.primary,
-                                        color: colors.secondary,
+                                        backgroundColor: "var(--accent-fill)",
+                                        color: "var(--on-accent-fill)",
                                     }}
                                     onMouseDown={() => setSuccess(false)}
                                     disabled={isSubmitting}
@@ -300,7 +300,7 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                         <a href={`mailto:${contactsData.email}`} className="mb-5 flex items-center">
                             <div
                                 className="grid h-[28px] w-[28px] flex-shrink-0 place-items-center rounded-full text-[0.9rem] transition-transform"
-                                style={{ backgroundColor: colors.primary, color: colors.secondary }}
+                                style={{ backgroundColor: "var(--accent-fill)", color: "var(--on-accent-fill)" }}
                             >
                                 <FiAtSign />
                             </div>
@@ -316,7 +316,7 @@ export default function Contacts({ id = "contacts", colors }: Props) {
                         <a href={`tel:${contactsData.phone}`} className="mb-5 flex items-center">
                             <div
                                 className="grid h-[28px] w-[28px] flex-shrink-0 place-items-center rounded-full text-[0.9rem] transition-transform"
-                                style={{ backgroundColor: colors.primary, color: colors.secondary }}
+                                style={{ backgroundColor: "var(--accent-fill)", color: "var(--on-accent-fill)" }}
                             >
                                 <FiPhone />
                             </div>
@@ -332,37 +332,37 @@ export default function Contacts({ id = "contacts", colors }: Props) {
 
                         {/* Socials */}
                         <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
-                            <SocialIcon href={socialsData.twitter} label="Twitter" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.twitter} label="Twitter" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaTwitter size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.github} label="GitHub" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.github} label="GitHub" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaGithub size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.linkedIn} label="LinkedIn" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.linkedIn} label="LinkedIn" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaLinkedinIn size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.instagram} label="Instagram" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.instagram} label="Instagram" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaInstagram size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.medium} label="Medium" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.medium} label="Medium" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaMediumM size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.blogger} label="Blogger" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.blogger} label="Blogger" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaBloggerB size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.youtube} label="YouTube" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.youtube} label="YouTube" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaYoutube size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.reddit} label="Reddit" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.reddit} label="Reddit" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaRedditAlien size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.stackOverflow} label="Stack Overflow" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.stackOverflow} label="Stack Overflow" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaStackOverflow size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.codepen} label="CodePen" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.codepen} label="CodePen" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaCodepen size={15} />
                             </SocialIcon>
-                            <SocialIcon href={socialsData.gitlab} label="GitLab" bgColor={colors.primary} fgColor={colors.secondary}>
+                            <SocialIcon href={socialsData.gitlab} label="GitLab" bgColor="var(--accent-fill)" fgColor="var(--on-accent-fill)">
                                 <FaGitlab size={15} />
                             </SocialIcon>
                         </div>

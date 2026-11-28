@@ -4,6 +4,8 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import Audio from '@/components/Audio';
+import ThemeToggle from "@/components/Theme/ThemeToggle";
+import { getTheme, useTheme, type Theme } from "@/lib/theme";
 
 type GalaxyProps = {
     primaryColor?: string;
@@ -108,6 +110,7 @@ const fragment = /* glsl */ `
 uniform float time;
 uniform float progress;
 uniform vec3 uColor;
+uniform float uAlpha;
 uniform sampler2D uTexture;
 uniform vec4 resolution;
 varying vec2 vUv;
@@ -116,15 +119,28 @@ float PI = 3.141592653589793238;
 
 void main(){
   vec4 ttt = texture2D(uTexture, vUv);
-  gl_FragColor = vec4(uColor, 0.6*ttt.r);
+  gl_FragColor = vec4(uColor, uAlpha*ttt.r);
 }
 `;
 
 const PARTICLE_COUNT = 5000;
 const MAX_PIXEL_RATIO = 1.5;
 
+// Light rings need darker, more saturated colours to read on paper. Dark is today's palette.
+const GALAXY_PALETTE = {
+    light: { colors: ["#d9822b", "#3d6f93", "#3fa9a1"], alphas: [0.7, 0.7, 0.85] },
+} as const;
+
+function galaxyColors(theme: Theme, primaryColor: string) {
+    return theme === "light"
+        ? { colors: GALAXY_PALETTE.light.colors, alphas: GALAXY_PALETTE.light.alphas }
+        : { colors: ["#f7b373", "#88b3ce", primaryColor], alphas: [0.6, 0.6, 0.6] };
+}
+
 export default function Galaxy({ primaryColor = "#89d3ce" }: GalaxyProps) {
     const containerRef = useRef<HTMLDivElement | null>(null);
+    const materialsRef = useRef<THREE.ShaderMaterial[]>([]);
+    const theme = useTheme();
 
     useEffect(() => {
         const container = containerRef.current;
@@ -167,6 +183,7 @@ export default function Galaxy({ primaryColor = "#89d3ce" }: GalaxyProps) {
             min_radius: number;
             max_radius: number;
             color: string;
+            alpha: number;
             size: number;
             uAmp: number;
         }) {
@@ -198,6 +215,7 @@ export default function Galaxy({ primaryColor = "#89d3ce" }: GalaxyProps) {
                     uMouse: { value: new THREE.Vector3() },
                     size: { value: opts.size },
                     uColor: { value: new THREE.Color(opts.color) },
+                    uAlpha: { value: opts.alpha },
                     resolution: { value: new THREE.Vector4() },
                 },
                 transparent: true,
@@ -211,12 +229,16 @@ export default function Galaxy({ primaryColor = "#89d3ce" }: GalaxyProps) {
             scene.add(points);
         }
 
+        // Initial colours come from the DOM theme (already set by the inline script),
+        // so a light first load never builds dark particles.
+        const pal = galaxyColors(getTheme(), primaryColor);
         const opts = [
-            { min_radius: 0.7, max_radius: 1.5, color: "#f7b373", size: 1, uAmp: 1 },
-            { min_radius: 0.4, max_radius: 1.5, color: "#88b3ce", size: 0.7, uAmp: 3 },
-            { min_radius: 1.0, max_radius: 2.0, color: primaryColor, size: 0.9, uAmp: 4 },
+            { min_radius: 0.7, max_radius: 1.5, color: pal.colors[0], alpha: pal.alphas[0], size: 1, uAmp: 1 },
+            { min_radius: 0.4, max_radius: 1.5, color: pal.colors[1], alpha: pal.alphas[1], size: 0.7, uAmp: 3 },
+            { min_radius: 1.0, max_radius: 2.0, color: pal.colors[2], alpha: pal.alphas[2], size: 0.9, uAmp: 4 },
         ];
         opts.forEach(addObject);
+        materialsRef.current = materials;
 
         const onPointerMove = (event: PointerEvent) => {
             pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -265,8 +287,18 @@ export default function Galaxy({ primaryColor = "#89d3ce" }: GalaxyProps) {
             (hitPlane.material as THREE.Material).dispose();
             renderer.dispose();
             scene.clear();
+            materialsRef.current = [];
         };
     }, [primaryColor]);
+
+    // Theme change: recolour the existing materials. Never rebuild the scene (would re-randomise).
+    useEffect(() => {
+        const pal = galaxyColors(theme, primaryColor);
+        materialsRef.current.forEach((m, i) => {
+            (m.uniforms.uColor.value as THREE.Color).set(pal.colors[i]);
+            m.uniforms.uAlpha.value = pal.alphas[i];
+        });
+    }, [theme, primaryColor]);
 
     return (
         <div className="relative">
@@ -281,13 +313,14 @@ export default function Galaxy({ primaryColor = "#89d3ce" }: GalaxyProps) {
                 role="button"
             >
                 <path
-                    style={{ fill: "white" }}
+                    style={{ fill: "var(--icon-fg)" }}
                     d="m18.294 16.793-5.293 5.293V1h-1v21.086l-5.295-5.294-.707.707L12.501 24l6.5-6.5-.707-.707z"
                 />
             </svg>
 
-            <div className="fixed left-[3%] bottom-[4%] z-[110]">
+            <div className="fixed left-[3%] bottom-[4%] z-[110] flex items-center gap-2">
                 <Audio audioSrc="bg.mp3" />
+                <ThemeToggle />
             </div>
 
             <div

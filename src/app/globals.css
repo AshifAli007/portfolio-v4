@@ -1,6 +1,8 @@
 /* global.css (add/replace these parts) */
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"][data-theme-scope="home"] *));
+
 /* ---- tokens ---- */
 :root {
   --background: #080808;
@@ -10,6 +12,86 @@
   --glow-size: 1200px;
   --glow-color: 77, 219, 209;
   --glow-opacity: 0.12;
+
+  /* ---- theme tokens (dark = today's literals) ---- */
+  --text-strong: #ffffff;
+  --text-80: rgba(255, 255, 255, 0.8);
+  --text-90: rgba(255, 255, 255, 0.9);
+  --text-70: rgba(255, 255, 255, 0.7);
+  --text-body: oklch(86.9% 0.022 252.894);
+  --text-muted: oklch(70.7% 0.022 261.325);
+  --text-meta: oklch(70.4% 0.04 256.788);
+  --text-60: rgba(255, 255, 255, 0.6);
+  --text-40: rgba(255, 255, 255, 0.4);
+  --text-btn: oklch(96.8% 0.007 247.896);
+  --text-note: oklch(92.9% 0.013 255.508);
+  --link: oklch(92.9% 0.013 255.508);
+  --link-hover: oklch(85.5% 0.138 181.071);
+  --icon-fg: #ffffff;
+  --danger: oklch(80.8% 0.114 19.571);
+
+  --brand: #89d3ce;
+  --accent: #89d3ce;
+  --accent-hover: #89d3ce;
+  --on-accent: #000000;
+  --accent-fill: #89d3ce;
+  --on-accent-fill: #000000;
+  --accent-fill-busy: rgba(137, 211, 206, 0.55);
+  --accent-soft: rgba(137, 211, 206, 0.122);
+  --accent-30: rgba(137, 211, 206, 0.3);
+  --accent-50: rgba(137, 211, 206, 0.5);
+  --focus-ring: #89d3ce;
+  --quote-edge: rgba(137, 211, 206, 0.15);
+
+  --overlay: rgba(255, 255, 255, 0.05);
+  --overlay-hover: rgba(255, 255, 255, 0.08);
+  --chrome-bg: rgba(255, 255, 255, 0.05);
+  --chrome-bg-hover: rgba(255, 255, 255, 0.1);
+  --chrome-bg-dim: rgba(0, 0, 0, 0.25);
+  --panel-bg: rgba(0, 0, 0, 0.3);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-bg-hover: rgba(255, 255, 255, 0.06);
+  --raised-mt: rgba(12, 15, 23, 0.9);
+  --raised-coffee: rgba(15, 19, 32, 0.85);
+  --project-bg: transparent;
+  --media-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: #000000;
+  --row-hover-exp: rgba(72, 106, 127, 0.35);
+  --row-hover-edu: rgba(137, 211, 206, 0.3);
+
+  --line-subtle: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --line-stronger: rgba(255, 255, 255, 0.2);
+  --line-hover-30: rgba(255, 255, 255, 0.3);
+  --line-hover-40: rgba(255, 255, 255, 0.4);
+  --line-max: #ffffff;
+  --pill-hover-line: color-mix(in oklab, oklch(78.9% 0.154 211.53) 60%, transparent);
+  --pill-focus: color-mix(in oklab, oklch(71.5% 0.143 215.221) 40%, transparent);
+
+  --chip-bg: rgba(12, 214, 204, 0.06);
+  --chip-ring: rgba(12, 214, 204, 0.22);
+  --chip-text: #89d3ce;
+  --tag-bg: rgba(20, 184, 166, 0.12);
+  --tag-text: rgb(182 233 228);
+  --tag-ring: rgb(182 233 228);
+
+  --shadow-card: 0 8px 28px -14px rgba(137, 211, 206, 0.3);
+  --card-ring-hover: rgba(137, 211, 206, 0.3);
+  --wash-a: rgba(20, 184, 166, 0.055);
+  --wash-b: rgba(59, 130, 246, 0.035);
+  --media-fallback: radial-gradient(circle at 30% 20%, rgba(137, 211, 206, 0.18), transparent 60%),
+    linear-gradient(135deg, #0b1416, #121a1c);
+  --cursor-dot: #ededed;
+  --cursor-ring: rgba(255, 255, 255, 0.2);
+  --audio-idle: rgba(255, 255, 255, 0.55);
+  --audio-idle-glow: drop-shadow(0 0 2px rgba(255, 255, 255, 0.25));
+  --audio-active: #89d3ce;
+  --audio-active-glow: drop-shadow(0 0 4px rgba(137, 211, 206, 0.55));
+  --mt-accent: #ffbe0b;
+  --map-label-bg: rgba(0, 0, 0, 0.6);
+  --map-label-fg: #ffffff;
+  --portrait-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -58,6 +140,22 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--text-strong);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-meta: var(--text-meta);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-overlay: var(--overlay);
+  --color-overlay-hover: var(--overlay-hover);
+  --color-chrome: var(--chrome-bg);
+  --color-chrome-hover: var(--chrome-bg-hover);
+  --color-card: var(--card-bg);
+  --color-card-hover: var(--card-bg-hover);
+  --color-line-subtle: var(--line-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-stronger: var(--line-stronger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -73,6 +171,100 @@
   }
 }
 
+/* ---- light theme: only on the home page, only when chosen/OS-light ---- */
+:root[data-theme="light"][data-theme-scope="home"] {
+  color-scheme: light;
+  --background: #f5f8f7;
+  --foreground: #0e1a1c;
+  --glow-color: 10, 112, 104;
+  --glow-opacity: 0.06;
+
+  --text-strong: #0e1a1c;
+  --text-80: #2b3a3d;
+  --text-90: #0e1a1c;
+  --text-70: #4a5a5d;
+  --text-body: #2b3a3d;
+  --text-muted: #4a5a5d;
+  --text-meta: #4a5a5d;
+  --text-60: #4a5a5d;
+  --text-40: #5b6a6d;
+  --text-btn: #0e1a1c;
+  --text-note: #2b3a3d;
+  --link: #0e1a1c;
+  --link-hover: #0a7068;
+  --icon-fg: #0e1a1c;
+  --danger: #b42318;
+
+  --brand: #89d3ce;
+  --accent: #0a7068;
+  --accent-hover: #085c56;
+  --on-accent: #ffffff;
+  --accent-fill: #89d3ce;
+  --on-accent-fill: #0e1a1c;
+  --accent-fill-busy: #bfe6e3;
+  --accent-soft: rgba(10, 112, 104, 0.1);
+  --accent-30: rgba(10, 112, 104, 0.14);
+  --accent-50: rgba(10, 112, 104, 0.3);
+  --focus-ring: #0a7068;
+  --quote-edge: #0a7068;
+
+  --overlay: rgba(14, 26, 28, 0.04);
+  --overlay-hover: rgba(14, 26, 28, 0.06);
+  --chrome-bg: rgba(255, 255, 255, 0.75);
+  --chrome-bg-hover: #ffffff;
+  --chrome-bg-dim: rgba(255, 255, 255, 0.75);
+  --panel-bg: #e9f0ef;
+  --card-bg: #ffffff;
+  --card-bg-hover: #ffffff;
+  --raised-mt: rgba(255, 255, 255, 0.92);
+  --raised-coffee: rgba(255, 255, 255, 0.92);
+  --project-bg: #ffffff;
+  --media-bg: #e9f0ef;
+  --input-bg: #ffffff;
+  --row-hover-exp: rgba(10, 112, 104, 0.07);
+  --row-hover-edu: rgba(10, 112, 104, 0.07);
+
+  --line-subtle: rgba(14, 26, 28, 0.07);
+  --line: rgba(14, 26, 28, 0.1);
+  --line-strong: rgba(14, 26, 28, 0.14);
+  --line-stronger: rgba(14, 26, 28, 0.18);
+  --line-hover-30: rgba(14, 26, 28, 0.24);
+  --line-hover-40: rgba(10, 112, 104, 0.45);
+  --line-max: #0a7068;
+  --pill-hover-line: rgba(10, 112, 104, 0.55);
+  --pill-focus: #0a7068;
+
+  --chip-bg: rgba(137, 211, 206, 0.22);
+  --chip-ring: rgba(10, 112, 104, 0.22);
+  --chip-text: #09625b;
+  --tag-bg: rgba(137, 211, 206, 0.22);
+  --tag-text: #09625b;
+  --tag-ring: rgba(10, 112, 104, 0.22);
+
+  --shadow-card: 0 0 0 1px rgba(14, 26, 28, 0.07), 0 1px 2px rgba(14, 26, 28, 0.05),
+    0 10px 28px -16px rgba(14, 26, 28, 0.22);
+  --card-ring-hover: rgba(10, 112, 104, 0.35);
+  --wash-a: rgba(13, 148, 136, 0.06);
+  --wash-b: rgba(59, 130, 246, 0.03);
+  --media-fallback: radial-gradient(circle at 30% 20%, rgba(10, 112, 104, 0.16), transparent 60%),
+    linear-gradient(135deg, #e6efee, #d9e6e4);
+  --cursor-dot: #0e1a1c;
+  --cursor-ring: rgba(14, 26, 28, 0.35);
+  --audio-idle: rgba(14, 26, 28, 0.55);
+  --audio-idle-glow: none;
+  --audio-active: #0a7068;
+  --audio-active-glow: drop-shadow(0 0 3px rgba(10, 112, 104, 0.35));
+  --mt-accent: #9a5800;
+  --map-label-bg: rgba(255, 255, 255, 0.88);
+  --map-label-fg: #0e1a1c;
+  --portrait-shadow: drop-shadow(0 18px 24px rgba(14, 26, 28, 0.18));
+  --selection-bg: rgba(137, 211, 206, 0.55);
+}
+:root[data-theme="light"][data-theme-scope="home"] ::selection {
+  background: var(--selection-bg);
+  color: #0e1a1c;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -82,7 +274,17 @@ body {
 /* link + about font (your existing utilities) */
 @layer components {
   .text-link {
-    @apply font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300;
+    @apply font-medium;
+    color: var(--link);
+  }
+  /* same gating as Tailwind v4's hover: variant, so touch taps never leave a sticky colour */
+  @media (hover: hover) {
+    .text-link:hover {
+      color: var(--link-hover);
+    }
+  }
+  .text-link:focus-visible {
+    color: var(--link-hover);
   }
 }
 @layer utilities {
@@ -242,4 +444,61 @@ html.math-route .custom-cursor-layer {
 .math-site-surface a.math-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ---- theme helpers ---- */
+/* Show/hide helpers. They only ever HIDE, so an element's own display utility is kept. */
+:root:not([data-theme="light"][data-theme-scope="home"]) .theme-light-only {
+  display: none;
+}
+:root[data-theme="light"][data-theme-scope="home"] .theme-dark-only {
+  display: none;
+}
+
+/* Theme toggle icon swap (scoped exactly like the tokens) */
+.tt-sun,
+.tt-moon {
+  transition:
+    opacity 250ms ease,
+    transform 350ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+.tt-sun {
+  opacity: 1;
+  transform: none;
+}
+.tt-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+:root[data-theme="light"][data-theme-scope="home"] .tt-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+:root[data-theme="light"][data-theme-scope="home"] .tt-moon {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-sun,
+  .tt-moon {
+    transition: none;
+  }
+}
+
+/* View-transition circular reveal from the theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 450ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x) var(--vt-y));
+  }
 }

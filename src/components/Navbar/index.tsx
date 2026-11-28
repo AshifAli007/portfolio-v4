@@ -52,14 +52,14 @@ export default function Navbar({ resumeHref = "/resume.pdf" }: NavbarProps) {
           >
             <h1
               className="cursor-pointer select-none font-medium text-[2.2rem] font-[var(--font-geist-mono)]"
-              style={{ color: "#89d3ce" }}
+              style={{ color: "var(--accent)" }}
             >
               M<span className="text-[1.7rem]">OHAMMAD</span> A<span className="text-[1.7rem]">SHIF</span>
             </h1>
           </a>
 
-          <h4 className="text-white text-[0.75rem] uppercase tracking-[0.1em]">
-            Software Engineer
+          <h4 className="text-ink text-[0.75rem] uppercase tracking-[0.1em]">
+            AI Agent Engineer
           </h4>
         </div>
       </div>
@@ -71,7 +71,7 @@ export default function Navbar({ resumeHref = "/resume.pdf" }: NavbarProps) {
           target="_blank"
           rel="noreferrer noopener"
           aria-label="GitHub"
-          className="rounded-full border border-white/15 bg-white/5 p-2 text-white transition hover:border-white/40 hover:bg-white/10 hover:text-[#89d3ce]"
+          className="rounded-full border border-line-strong bg-chrome p-2 text-ink transition hover:border-[color:var(--line-hover-40)] hover:bg-chrome-hover hover:text-accent light:backdrop-blur-sm"
           onClick={() => track("social_click", "github")}
         >
           <FiGithub className="h-5 w-5" />
@@ -81,7 +81,7 @@ export default function Navbar({ resumeHref = "/resume.pdf" }: NavbarProps) {
           target="_blank"
           rel="noreferrer noopener"
           aria-label="LinkedIn"
-          className="rounded-full border border-white/15 bg-white/5 p-2 text-white transition hover:border-white/40 hover:bg-white/10 hover:text-[#89d3ce]"
+          className="rounded-full border border-line-strong bg-chrome p-2 text-ink transition hover:border-[color:var(--line-hover-40)] hover:bg-chrome-hover hover:text-accent light:backdrop-blur-sm"
           onClick={() => track("social_click", "linkedin")}
         >
           <FiLinkedin className="h-5 w-5" />
@@ -94,16 +94,16 @@ export default function Navbar({ resumeHref = "/resume.pdf" }: NavbarProps) {
           aria-label="Primary"
           className="absolute left-[4%] top-1/2 z-[100] -translate-y-1/2 bg-transparent"
         >
-          <ul className="m-0 flex list-none flex-col items-start justify-center p-0 text-white">
+          <ul className="m-0 flex list-none flex-col items-start justify-center p-0 text-ink">
             <li className="py-[0.55rem]">
               <a
                 href={resumeHref}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group flex items-center text-white text-[0.75rem] uppercase tracking-[0.1em] no-underline"
+                className="group flex items-center text-ink text-[0.75rem] uppercase tracking-[0.1em] no-underline"
                 onClick={() => track("resume_click", "resume")}
               >
-                <span className="mr-4 block h-px w-8 border border-white transition-all duration-150 ease-in-out group-hover:w-16" />
+                <span className="mr-4 block h-px w-8 border border-ink transition-all duration-150 ease-in-out group-hover:w-16" />
                 <span>Resume</span>
               </a>
             </li>
@@ -112,9 +112,9 @@ export default function Navbar({ resumeHref = "/resume.pdf" }: NavbarProps) {
               <a
                 href="#about"
                 onClick={handleScrollToAbout}
-                className="group flex items-center text-white text-[0.75rem] uppercase tracking-[0.1em] no-underline"
+                className="group flex items-center text-ink text-[0.75rem] uppercase tracking-[0.1em] no-underline"
               >
-                <span className="mr-4 block h-px w-8 border border-white transition-all duration-150 ease-in-out group-hover:w-16" />
+                <span className="mr-4 block h-px w-8 border border-ink transition-all duration-150 ease-in-out group-hover:w-16" />
                 <span>About</span>
               </a>
             </li>
@@ -122,9 +122,9 @@ export default function Navbar({ resumeHref = "/resume.pdf" }: NavbarProps) {
             <li className="py-[0.55rem]">
               <a
                 href="/blog"
-                className="group flex items-center text-white text-[0.75rem] uppercase tracking-[0.1em] no-underline"
+                className="group flex items-center text-ink text-[0.75rem] uppercase tracking-[0.1em] no-underline"
               >
-                <span className="mr-4 block h-px w-8 border border-white transition-all duration-150 ease-in-out group-hover:w-16" />
+                <span className="mr-4 block h-px w-8 border border-ink transition-all duration-150 ease-in-out group-hover:w-16" />
                 <span>Blog</span>
               </a>
             </li>

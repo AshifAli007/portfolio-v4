@@ -14,6 +14,8 @@ import Contacts from "@/components/Contacts";
 import Recommendations from "@/components/Recommendation";
 import MonkeytypeSummary from "@/components/Monkeytype/MonkeytypeSummary";
 import BuyMeCoffee from "@/components/Support/BuyMeCoffee";
+import ThemeScope from "@/components/Theme/ThemeScope";
+import { themeColors } from "@/lib/themeColors";
 
 // --- Static metadata (replaces react-helmet) ---
 // export const metadata: Metadata = {
@@ -22,19 +24,13 @@ import BuyMeCoffee from "@/components/Support/BuyMeCoffee";
 
 
 export default function Home() {
-    const theme = {
-        primary: "#89d3ce",
-        secondary: "#000000",
-        tertiary: "#ffffff",
-        tertiary80: "rgba(255,255,255,0.80)",
-        primary30: "rgba(137,211,206,0.30)",
-        primary50: "rgba(137,211,206,0.50)",
-    };
+    const theme = themeColors;
     return (
         <div>
+            <ThemeScope />
             <Navbar />
             <Galaxy />
-            <About />
+            <About colors={themeColors} />
 
             <div className="section-lazy">
                 <Experience colors={theme} />

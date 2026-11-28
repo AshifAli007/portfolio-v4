@@ -16,7 +16,7 @@ type MonkeytypeSummary = {
   timestamp: string;
 };
 
-const accent = "#ffbe0b";
+const accent = "var(--mt-accent)";
 
 const formatAgo = (iso: string) => {
   const ts = new Date(iso).getTime();
@@ -75,7 +75,7 @@ export default function MonkeytypeSummary({
     <section className={`mx-auto w-full ${fullWidth ? "" : "max-w-6xl"} ${className}`}>
       <div
         className={[
-          "w-full rounded-2xl border border-white/10 bg-[#0c0f17]/90 p-4 shadow-lg backdrop-blur",
+          "w-full rounded-2xl border border-line bg-[var(--raised-mt)] p-4 shadow-lg backdrop-blur",
           fullWidth ? "" : "md:w-8/12 lg:w-7/12",
         ].join(" ")}
       >
@@ -84,8 +84,8 @@ export default function MonkeytypeSummary({
             <p className="text-xs uppercase tracking-[0.2em]" style={{ color: accent }}>
               Monkeytype
             </p>
-            <h3 className="text-lg font-semibold text-white">Typing snapshot</h3>
-            <p className="text-xs text-slate-400">
+            <h3 className="text-lg font-semibold text-ink">Typing snapshot</h3>
+            <p className="text-xs text-meta">
               {view.timestamp ? `Last test • ${formatAgo(view.timestamp)}` : "Latest test stats"}
             </p>
         </div>
@@ -94,7 +94,7 @@ export default function MonkeytypeSummary({
             target="_blank"
             rel="noreferrer"
             aria-label="Open Monkeytype profile"
-            className="relative bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-lg hover:bg-white/[0.08] transition-colors"
+            className="relative bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-lg hover:bg-overlay-hover transition-colors"
             style={{ color: accent }}
             onClick={() =>
               fetch("/api/analytics/track", {
@@ -121,7 +121,7 @@ export default function MonkeytypeSummary({
           <Stat label="Keyboard" value={"Mac M2 pro"} className="col-span-3" />
         </div>
 
-        {error && <p className="mt-3 text-xs text-red-300">{error}</p>}
+        {error && <p className="mt-3 text-xs text-[color:var(--danger)]">{error}</p>}
       </div>
     </section>
   );
@@ -139,9 +139,9 @@ function Stat({
   className?: string;
 }) {
   return (
-    <div className={`rounded-xl border border-white/5 bg-white/5 px-2.5 py-2 ${className ?? ""}`}>
-      <p className="text-[0.5rem] uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="text-lg font-semibold text-white" style={highlight ? { color: accent } : undefined}>
+    <div className={`rounded-xl border border-line-subtle bg-overlay px-2.5 py-2 ${className ?? ""}`}>
+      <p className="text-[0.5rem] uppercase tracking-wide text-meta">{label}</p>
+      <p className="text-lg font-semibold text-ink" style={highlight ? { color: accent } : undefined}>
         {value}
       </p>
     </div>

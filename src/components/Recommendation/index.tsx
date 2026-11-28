@@ -40,11 +40,11 @@ const Recommendations = () => {
 
   return (
     <section aria-label="Recommendations" className="max-w-6xl mx-auto px-4 md:px-6 py-8">
-      <div className="rounded-3xl border border-white/10 bg-black/30 p-4 shadow-xl backdrop-blur md:p-4">
+      <div className="rounded-3xl border border-line bg-[var(--panel-bg)] p-4 shadow-xl backdrop-blur md:p-4 light:shadow-none">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
             <h2 className="text-3xl font-semibold tracking-tight">Recommendations</h2>
-            <p className="text-sm text-white/60">
+            <p className="text-sm text-[color:var(--text-60)]">
               What teammates and collaborators say about me.
             </p>
           </div>
@@ -57,7 +57,7 @@ const Recommendations = () => {
             href={PROFILE_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#89d3ce]"
+            className="inline-flex items-center gap-2 rounded-full border border-line-stronger px-4 py-2 text-sm font-medium text-[color:var(--text-btn)] transition hover:border-[color:var(--line-max)] hover:bg-chrome-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus-ring)]"
             onClick={() => track("view_all_linkedin")}
           >
             View all on LinkedIn

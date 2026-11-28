@@ -27,8 +27,7 @@ type Props = {
 export default function EducationCard({ item, colors }: Props) {
     // CSS vars so Tailwind can use arbitrary color values (same as ExperienceCard)
     const cssVars = {
-        ["--accent"]: colors.primary,
-        ["--hoverBg"]: colors.primary30,
+        ["--card-accent"]: colors.primary,
         ["--title"]: colors.tertiary,
         ["--text"]: colors.tertiary80,
     } as React.CSSProperties;
@@ -43,13 +42,13 @@ export default function EducationCard({ item, colors }: Props) {
             rel={isLink ? "noreferrer" : undefined}
             style={cssVars}
             className="group block rounded-md p-3 transition
-                 bg-transparent hover:bg-[color:var(--hoverBg)]
-                 border border-transparent hover:border-white/10"
+                 bg-transparent hover:bg-[var(--row-hover-edu)]
+                 border border-transparent hover:border-line"
         >
             {/* Two-column grid INSIDE the box: date (left) • content (right) */}
             <div className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-22 items-start">
                 {/* Left: date */}
-                <div className="pt-1 text-[0.72rem] font-medium tracking-wide whitespace-nowrap text-gray-400 font-semibold">
+                <div className="pt-1 text-[0.72rem] font-medium tracking-wide whitespace-nowrap text-muted font-semibold">
                     {item.startYear} - {item.endYear}
                 </div>
 
@@ -59,17 +58,17 @@ export default function EducationCard({ item, colors }: Props) {
                     <div className="flex items-start gap-2">
                         <h3 className="text-[0.9rem] md:text-[0.98rem] font-semibold leading-tight">
                             {/* Course (acts like job title) */}
-                            <span className="text-[color:var(--title)] group-hover:text-[color:var(--accent)] transition-colors duration-200">
+                            <span className="text-[color:var(--title)] group-hover:text-[color:var(--card-accent)] transition-colors duration-200">
                                 {item.course}
                             </span>
                             <span
-                                className="mx-1 text-[0.92rem] text-[color:var(--text)] group-hover:text-[color:var(--accent)] transition-colors duration-200"
+                                className="mx-1 text-[0.92rem] text-[color:var(--text)] group-hover:text-[color:var(--card-accent)] transition-colors duration-200"
                                 aria-hidden="true"
                             >
                                 ·
                             </span>
                             {/* Institution (acts like company) */}
-                            <span className="text-[color:var(--text)] group-hover:text-[color:var(--accent)] transition-colors duration-200">
+                            <span className="text-[color:var(--text)] group-hover:text-[color:var(--card-accent)] transition-colors duration-200">
                                 {item.institution}
                             </span>
 
@@ -79,7 +78,7 @@ export default function EducationCard({ item, colors }: Props) {
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
                                 className="inline-block h-4 w-4 shrink-0 ml-1 translate-y-px
-                           text-[color:var(--text)] group-hover:text-[color:var(--accent)]
+                           text-[color:var(--text)] group-hover:text-[color:var(--card-accent)]
                            transition-transform duration-200
                            group-hover:-translate-y-1 group-hover:translate-x-1
                            motion-reduce:transition-none"
@@ -109,9 +108,9 @@ export default function EducationCard({ item, colors }: Props) {
                                     key={`${item.institution}-${i}`}
                                     className="inline-flex items-center rounded-full px-2.5 py-1 text-[0.68rem] font-medium"
                                     style={{
-                                        backgroundColor: "rgba(12, 214, 204, 0.06)",
-                                        color: colors.primary,
-                                        boxShadow: "inset 0 0 0 1px rgba(12, 214, 204, 0.22)",
+                                        backgroundColor: "var(--chip-bg)",
+                                        color: "var(--chip-text)",
+                                        boxShadow: "inset 0 0 0 1px var(--chip-ring)",
                                     }}
                                 >
                                     {s}

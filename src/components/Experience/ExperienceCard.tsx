@@ -19,7 +19,7 @@ type Props = {
 export default function ExperienceCard({ item, colors }: Props) {
   // CSS vars so Tailwind can use arbitrary color values
   const cssVars = {
-    ["--accent"]: colors.primary,
+    ["--card-accent"]: colors.primary,
     ["--hoverBg"]: colors.primary30,
     ["--title"]: colors.tertiary,
     ["--text"]: colors.tertiary80,
@@ -32,14 +32,14 @@ export default function ExperienceCard({ item, colors }: Props) {
       rel={item.href ? "noreferrer" : undefined}
       style={cssVars}
       className="group block rounded-md p-3 transition
-              bg-transparent hover:bg-[rgba(72,106,127,0.35)]
-              border border-transparent hover:border-white/10"
+              bg-transparent hover:bg-[var(--row-hover-exp)]
+              border border-transparent hover:border-line"
     >
       {/* Two-column grid INSIDE the box: date (left) • content (right) */}
       <div className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-22 items-start">
         {/* Left: date */}
         <div
-          className="pt-1 text-[0.72rem] font-medium tracking-wide whitespace-nowrap text-gray-400 font-semibold"
+          className="pt-1 text-[0.72rem] font-medium tracking-wide whitespace-nowrap text-muted font-semibold"
         >
           {item.startYear} - {item.endYear}
         </div>
@@ -49,16 +49,16 @@ export default function ExperienceCard({ item, colors }: Props) {
           {/* Heading row with arrow */}
           <div className="flex items-start gap-2">
             <h3 className="text-[0.9rem] md:text-[0.98rem] font-semibold leading-tight">
-              <span className="text-[color:var(--title)] group-hover:text-[color:var(--accent)] transition-colors duration-200">
+              <span className="text-[color:var(--title)] group-hover:text-[color:var(--card-accent)] transition-colors duration-200">
                 {item.jobtitle}
               </span>
               <span
-                className="mx-1 text-[0.92rem] text-[color:var(--text)] group-hover:text-[color:var(--accent)] transition-colors duration-200"
+                className="mx-1 text-[0.92rem] text-[color:var(--text)] group-hover:text-[color:var(--card-accent)] transition-colors duration-200"
                 aria-hidden="true"
               >
                 ·
               </span>
-              <span className="text-[color:var(--text)] group-hover:text-[color:var(--accent)] transition-colors duration-200">
+              <span className="text-[color:var(--text)] group-hover:text-[color:var(--card-accent)] transition-colors duration-200">
                 {item.company}
               </span>
 
@@ -68,7 +68,7 @@ export default function ExperienceCard({ item, colors }: Props) {
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 className="inline-block h-4 w-4 shrink-0 ml-1 translate-y-px
-               text-[color:var(--text)] group-hover:text-[color:var(--accent)]
+               text-[color:var(--text)] group-hover:text-[color:var(--card-accent)]
                transition-transform duration-200
                group-hover:-translate-y-1 group-hover:translate-x-1
                motion-reduce:transition-none"
@@ -94,9 +94,9 @@ export default function ExperienceCard({ item, colors }: Props) {
                   key={`${item.id}-skill-${i}`}
                   className="inline-flex items-center rounded-full px-2.5 py-1 text-[0.68rem] font-medium"
                   style={{
-                    backgroundColor: "rgba(12, 214, 204, 0.06)",
-                    color: colors.primary,
-                    boxShadow: "inset 0 0 0 1px rgba(12, 214, 204, 0.22)",
+                    backgroundColor: "var(--chip-bg)",
+                    color: "var(--chip-text)",
+                    boxShadow: "inset 0 0 0 1px var(--chip-ring)",
                   }}
                 >
                   {s}

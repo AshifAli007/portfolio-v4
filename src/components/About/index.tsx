@@ -19,9 +19,9 @@ export default function About({
     id = "about",
     imgSrc = "/about2.png",
     colors = {
-        primary: "#89d3ce",
-        secondary: "#000000",
-        tertiary80: "#e0d9d9",
+        primary: "var(--accent)",
+        secondary: "var(--on-accent)",
+        tertiary80: "var(--text-80)",
     },
 }: AboutProps) {
     return (
@@ -42,32 +42,32 @@ export default function About({
                         About Me
                     </h2>
 
-                    <div className="max-w-[65ch] space-y-4 text-gray-400 font-medium font-about">
+                    <div className="max-w-[65ch] space-y-4 text-muted font-medium font-about">
                         <p className="text-[0.85rem] leading-5 md:leading-6">
-                            {"I'm"} Ashif, M.S. in Computer Science from Florida State
-                            University, with over six years of software engineering
-                            across <span className="text-link">AI, cloud infrastructure, and full-stack development</span>. I love
-                            building systems that work at scale, whether {"that's"} voice AI agents
-                            handling real-time conversations or distributed pipelines syncing
-                            hundreds of thousands of records.
+                            {"I'm"} Ashif, an <span className="text-link">AI Agent Engineer</span> based
+                            in Seattle (open to relocation) with 4.5 years in software and an M.S. in
+                            Computer Science from Florida State University. I build agents that work
+                            in production: <span className="text-link">LLM orchestration, tool-calling,
+                            guardrails and evals</span>, backed by full-stack TypeScript, Python and AWS.
                         </p>
 
                         <p className="text-[0.85rem] leading-5 md:leading-6">
-                            Currently at Liberate Innovation, I build production{" "}
-                            <span className="text-link">voice AI agents</span> using multi-agent
-                            orchestration and NLP-driven conversation flows. I designed a workflow
-                            that cut agent build time from 8-10 days to under 1 day (a 10x
-                            acceleration) and built reusable skills and tooling adopted across
-                            the engineering team.
+                            At Liberate, I was technical owner for 7 P&amp;C insurance carriers, where I
+                            designed and ran 10+ production{" "}
+                            <span className="text-link">multi-agent voice AI</span> agents handling
+                            1,100+ live calls a day, resolving 45–75% of calls with no human handoff.
+                            I gated every release on LLM-driven simulation tests, scored every live
+                            call for task success and hallucination, and built an agent-build
+                            workflow that cut new-agent build time from 8–10 days to under 1 day.
                         </p>
 
                         <p className="text-[0.85rem] leading-5 md:leading-6">
-                            Before that, I worked as an Integration Engineer at BigCommerce
-                            connecting platforms with <span className="text-link">AWS systems</span>, shipped
-                            microfrontend components at Dell Technologies, and built data-intensive
-                            telecom applications at Amantya Technologies. Each role sharpened a
-                            different edge: <span className="text-link">distributed systems, performance
-                            optimization, and scalable architecture</span>.
+                            Before that, I built serverless <span className="text-link">AWS</span>{" "}
+                            integrations with Salesforce at BigCommerce, shipped microfrontend
+                            components at Dell Technologies, and built telecom data applications at
+                            Amantya Technologies. Each role sharpened a different edge:{" "}
+                            <span className="text-link">distributed systems, performance and
+                            scalable architecture</span>.
                         </p>
 
                         <p className="text-[0.85rem] leading-5 md:leading-6">
@@ -85,6 +85,7 @@ export default function About({
                         alt="Portrait for About section"
                         loading="lazy"
                         className="w-[100px] sm:w-[130px] md:w-[180px] lg:w-[200px] rounded-[12px] object-cover"
+                        style={{ filter: "var(--portrait-shadow)" }}
                     />
                 </div>
             </div>

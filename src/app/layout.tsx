@@ -12,16 +12,31 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: {
-    default: "Ashif",
+    default: "Mohammad Ashif | AI Agent Engineer",
     template: "%s | Ashif Ali",
   },
   description:
-    "Crafting digital experiences with creativity, code, and curiosity. Explore my portfolio of web projects, design, and innovation.",
+    "Mohammad Ashif, AI Agent Engineer in Seattle. Production multi-agent voice AI, LLM orchestration, tool-calling, guardrails and evals, plus full-stack TypeScript, Python and AWS.",
 };
+
+// Runs before first paint: sets the theme (stored choice > OS light > dark) and the home scope.
+// Keep this in the server layout <head>; do not move it into a client component.
+const themeScript = `(function(){try{
+var d=document.documentElement,s=null;
+try{s=localStorage.getItem('theme')}catch(e){}
+if(s!=='light'&&s!=='dark')s=null;
+var t=s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+d.setAttribute('data-theme',t);
+var h=location.hostname;
+if(location.pathname==='/'&&h!=='math.ashifdesigns.com'&&h!=='math.localhost'){d.setAttribute('data-theme-scope','home')}
+}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <MouseVars />
         <CustomCursor />

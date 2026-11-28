@@ -7,9 +7,53 @@ export type Project = {
   code?: string;
   demo?: string;
   image: string; // public path
+  live?: string; // URL loaded in an iframe on demand ("Run live")
+  imagePos?: string; // CSS object-position for the cover image crop
 };
 
 export const projectsData: Project[] = [
+  {
+    id: 11,
+    projectName: "Desert Leviathan",
+    projectDesc:
+      "Real-time desert epic in three.js: a giant sandworm breaching through procedural dunes and mesas, with airborne wind-blown sand, drones and a film-look grade. Built end-to-end with AI agents.",
+    tags: ["Three.js", "WebGL", "GLSL", "Procedural Terrain", "AI Agents"],
+    demo: "https://desert-leviathan.vercel.app",
+    live: "https://desert-leviathan.vercel.app",
+    image: "/svg/newProjects/desert-leviathan.jpg",
+    imagePos: "64% 50%",
+  },
+  {
+    id: 12,
+    projectName: "Robotic Acklay",
+    projectDesc:
+      "Interactive 3D robotic creature you can drive with WASD: walk and run gaits, scythe strikes, jumps and a 1,900-part exploded teardown, with live telemetry panels.",
+    tags: ["Three.js", "WebGL", "Procedural Animation", "Interactive 3D"],
+    demo: "https://robotic-acklay.vercel.app",
+    live: "https://robotic-acklay.vercel.app",
+    image: "/svg/newProjects/robotic-acklay.jpg",
+  },
+  {
+    id: 14,
+    projectName: "Malibu Point",
+    projectDesc:
+      "Architectural 3D showcase for a cliffside Malibu residence: watch it build, furnish and plant itself, scrub time of day from sunrise to night, orbit the house and walk inside.",
+    tags: ["Three.js", "WebGL", "Architectural Viz", "Lighting"],
+    demo: "https://malibu-point-residence.vercel.app",
+    live: "https://malibu-point-residence.vercel.app",
+    image: "/svg/newProjects/malibu-point.jpg",
+    imagePos: "50% 12%",
+  },
+  {
+    id: 13,
+    projectName: "Runners 101",
+    projectDesc:
+      "Core-workout coach for high-school runners: a 3D anime runner demos each drill and exercise from video mocap, with a guided 50s-on / 10s-rest timer.",
+    tags: ["Three.js", "Mocap", "Character Animation", "Mixamo"],
+    demo: "https://runners1.vercel.app",
+    live: "https://runners1.vercel.app",
+    image: "/svg/newProjects/runners-101.jpg",
+  },
   {
     id: 1,
     projectName: "SynMob SmartCities",

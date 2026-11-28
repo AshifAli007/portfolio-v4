@@ -17,9 +17,9 @@ export const educationData: EducationItem[] = [
   },
   {
     id: 2,
-    institution: "Univesity of Delhi",
+    institution: "University of Delhi",
     course: "Bachelor of Science in Computer Science",
-    startYear: "2017",
-    endYear: "2020",
+    startYear: "2018",
+    endYear: "2021",
   },
 ];
