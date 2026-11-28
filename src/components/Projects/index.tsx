@@ -72,7 +72,7 @@ export default function Projects({
   id = "projects",
   data = projectsData,
   colors,
-  title = "Projects",
+  title = "AI Lab & Projects",
 }: ProjectsProps) {
   const logProjectClick = (projectName: string, url?: string) => {
     void fetch("/api/analytics/track", {

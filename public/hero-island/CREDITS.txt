@@ -1,0 +1,4 @@
+Textures from Poly Haven (CC0, https://polyhaven.com), resized for web:
+rock-pale*: marble_cliff_04 · rock-ochre*: cliff_side · moss*: aerial_grass_rock
+mossy-rock: mossy_rock · bark*: pine_tree_01 (bark)
+juniper-spray.png: generated procedurally for this project.
