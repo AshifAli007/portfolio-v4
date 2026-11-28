@@ -39,3 +39,5 @@ Dark-mode baseline source (pre-theme `src/`): `../_baseline-pre-light-theme/src`
 3. Tell the owner about pending: missing `/placeholder.png` (Spotify on /music), unused `src/utils/skillsImage.ts`, `/music` hydration text mismatch — owner hasn't decided.
 
 Known pre-existing: 7 eslint warnings (Spotify `<img>`, unused `_url`).
+
+- 2026-11-28: dark is now the default for first-time visitors (no longer follows the OS); the toggle choice is saved and wins. Projects heading renamed "AI Lab & Projects". Galaxy kept as hero.

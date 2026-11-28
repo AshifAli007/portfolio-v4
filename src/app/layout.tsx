@@ -25,7 +25,7 @@ const themeScript = `(function(){try{
 var d=document.documentElement,s=null;
 try{s=localStorage.getItem('theme')}catch(e){}
 if(s!=='light'&&s!=='dark')s=null;
-var t=s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+var t=s||'dark';
 d.setAttribute('data-theme',t);
 var h=location.hostname;
 if(location.pathname==='/'&&h!=='math.ashifdesigns.com'&&h!=='math.localhost'){d.setAttribute('data-theme-scope','home')}
