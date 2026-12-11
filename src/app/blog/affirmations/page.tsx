@@ -43,6 +43,9 @@ export default function AffirmationsArticlePage() {
             Do your work. Let go of thoughts of victory and defeat, and focus on your duty.
           </p>
         </blockquote>
+        <p className="mt-4 text-[1.05rem] leading-relaxed text-stone-800">
+          The difference between success and failure is very small.
+        </p>
         <ul className="mt-5 list-disc space-y-2 pl-6 text-[1.05rem] leading-relaxed text-stone-800 marker:text-stone-400">
           <li>Get a 150K job by January 2027</li>
         </ul>
