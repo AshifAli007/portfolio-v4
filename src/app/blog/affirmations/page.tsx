@@ -28,6 +28,26 @@ export default function AffirmationsArticlePage() {
         <p className="mt-4 text-sm text-stone-500">November 1, 2026</p>
       </header>
 
+      <section aria-labelledby="goals" className="mb-12">
+        <h2
+          id="goals"
+          className="font-[family-name:var(--font-math-display)] text-2xl font-semibold text-stone-900 md:text-[1.75rem]"
+        >
+          Goals
+        </h2>
+        <blockquote lang="hi" className="mt-5 border-l-2 border-stone-300 pl-4">
+          <p className="text-[1.05rem] leading-relaxed text-stone-800">
+            कर्म करो, जय और पराजय का विचार छोड़कर अपने कर्तव्य पर ध्यान दो।
+          </p>
+          <p lang="en" className="mt-1 text-sm italic text-stone-500">
+            Do your work. Let go of thoughts of victory and defeat, and focus on your duty.
+          </p>
+        </blockquote>
+        <ul className="mt-5 list-disc space-y-2 pl-6 text-[1.05rem] leading-relaxed text-stone-800 marker:text-stone-400">
+          <li>Get a 150K job by January 2027</li>
+        </ul>
+      </section>
+
       <p className="text-[1.05rem] leading-relaxed text-stone-700">
         Do the thing, and you shall have the power
       </p>
