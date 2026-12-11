@@ -46,6 +46,21 @@ export default function AffirmationsArticlePage() {
         <ul className="mt-5 list-disc space-y-2 pl-6 text-[1.05rem] leading-relaxed text-stone-800 marker:text-stone-400">
           <li>Get a 150K job by January 2027</li>
         </ul>
+
+        <p className="mt-8 text-[1.05rem] leading-relaxed text-stone-800">
+          <strong className="font-semibold text-stone-900">Why:</strong> A home for my family, a
+          new city, and the freedom to support the people I love.
+        </p>
+        <p className="mt-5 text-sm font-medium uppercase tracking-[0.2em] text-stone-500">
+          After this job
+        </p>
+        <ol className="mt-3 list-decimal space-y-2 pl-6 text-[1.05rem] leading-relaxed text-stone-800 marker:text-stone-400">
+          <li>Buy a house for my family</li>
+          <li>Meet my girlfriend</li>
+          <li>Live in a new city in the US</li>
+          <li>Earn more money and improve my lifestyle</li>
+          <li>Support my sister&apos;s education</li>
+        </ol>
       </section>
 
       <p className="text-[1.05rem] leading-relaxed text-stone-700">
